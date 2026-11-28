@@ -1,19 +1,19 @@
 # Spotlight
 [![main - Bygg, test og deploy](https://github.com/navikt/helse-spotlight/actions/workflows/main.yml/badge.svg)](https://github.com/navikt/helse-spotlight/actions/workflows/main.yml)
 
-## Beskrivelse
-Backend som lagrer ned kommandokjeder som sitter fast i [Spesialist](https://github.com/navikt/helse-spotlight) og påminner dem.
-Varsler på Slack hver morgen om kommandokjeder som er stuck.
+Holder oversikt over kommandokjeder som sitter fast i [Spesialist](https://github.com/navikt/helse-spesialist), påminner Spesialist om dem og varsler på Slack.
 
-Spotlight benytter seg av slack-botten Spy som poster oppdateringer på Slack om hvordan det ligger an med kommandokjedene. Spy poster alle kommandokjeder som er stuck kl 6 hver morgen, til kanalene #speilvendt-alerts og #speilvendt-alerts-dev. For Spotlight er det egne kanaler som benyttes.
+## Hva appen gjør
 
-Hver halvtime så påminner Spotlight Spesialist om å fortsette suspenderte kommandokjeder. Det skal da skje oftere enn slik det var før Spotlight når Spesialist måtte vente på nytt godkjenningsbehov. 
+- Lagrer kommandokjeder som Spesialist har suspendert, og fjerner dem igjen når de er ferdige eller avbrutt.
+- Hver halvtime påminner den Spesialist om kommandokjeder som har stått stille i mer enn en halvtime. Spesialist kan da for eksempel sende et behov på nytt, slik at kjeden kommer videre uten å vente på et nytt godkjenningsbehov fra Spleis.
+- Klokka 6 hver hverdag poster den en oversikt over kommandokjedene som sitter fast, på Slack.
 
-### Hvordan det var før (ish): 
-En periode har stoppet opp i spesialist, den venter f.eks på svar på et behov. Nytt godkjenningsbehov blir sendt 1 gang i døgnet fra Spleis. Spesialist sjekker om det finnes en allerede startet kommandokjede og om den er suspendert, hvis ja blir kommandokjeden avbrutt. 
+## Integrasjoner
 
-### Hvordan det er nå (ish):
-Spotlight påminner Spesialist om en suspendert kommandokjede. Gitt tilfelle hvor spesialist venter på svar på behov vil den sende ut et nytt behov, forhåpentligvis få svar og kommandokjeden vil fortsette. 
+- **Mottar** hendelser om kommandokjeder fra Spesialist, og tidshendelser fra [sprute](https://github.com/navikt/helse-sprute), på rapiden.
+- **Sender** påminnelser (`kommandokjede_påminnelse`) til Spesialist på rapiden.
+- **Poster** meldinger på Slack.
 
 ## Format på Commit-meldinger 
 I dette repoet skal det commites på dette formatet:
@@ -25,7 +25,7 @@ I dette repoet skal det commites på dette formatet:
 NB: Husk å bytte til å bruke unicode characters i stedet for `:<emote>:` notasjon
 
 ## Manuell påminnelse
-Fyll ut denne og send den fra spout.ansatt.dev.nav.no eller spout.intern.nav.noª:
+Fyll ut denne og send den fra spout.ansatt.dev.nav.no eller spout.intern.nav.no:
 ```json
 {
   "@event_name": "kommandokjede_påminnelse",
@@ -34,10 +34,10 @@ Fyll ut denne og send den fra spout.ansatt.dev.nav.no eller spout.intern.nav.no�
   "meldingId": "<fyll meg ut>"
 }
 ```
-Dataene kan du finne i logger eller databasen til spesialist (eller spotlight).ª
+Dataene kan du finne i logger eller databasen til spesialist (eller spotlight).
 
 ## Henvendelser
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
 ### For NAV-ansatte
-Interne henvendelser kan sendes via Slack i kanalen [#team-sas-værsågod](https://nav-it.slack.com/archives/C019637N90X).
+Interne henvendelser kan sendes via Slack i kanalen [#sykepenger-værsågod](https://nav-it.slack.com/archives/C019637N90X).
